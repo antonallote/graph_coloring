@@ -1,50 +1,50 @@
 # Graph Coloring Toolkit
 
-Dieses Repository stellt eine schlanke **Beispiel-Implementierung** für das Graph-Coloring-Problem bereit, mit Fokus auf planare Graphen, die aus Landkarten (GeoJSON) erzeugt werden.
+This repository provides a compact implementation of the graph-coloring problem, with a focus on planar graphs generated from geographic maps (GeoJSON).
 
+## Core modules
 
-### Kernmodule
+| File | Purpose |
+| --- | --- |
+| `graph.py` | Defines the `Graph` class and helpers for adding vertices and edges. |
+| `geo_solver.py` | Connects GeoJSON data to the solvers. `GeoColoringUtility` converts GeoJSON into planar `Graph` objects, while `GeoSolverWrapper` runs a selected solver. |
 
-| Datei | Zweck |
-|-------|-------|
-| **`graph.py`** | Definiert die Klasse `Graph` samt Praktikern zum Hinzufügen von Knoten und Kanten. |
-| **`geo_solver.py`** | Brücke zwischen GeoJSON-Daten und den Lösern.<br>• `GeoColoringUtility` – konvertiert GeoJSON verlustfrei in planare `Graph`-Objekte.<br>• `GeoSolverWrapper` – hält eine Utility-Instanz (*Komposition*) und ruft frei wählbare Solver auf. |
+## Solvers
 
-### Solver-Package
+The `solver/` package includes three algorithms:
 
-Das  Package **`solver/`** enthält drei Löser:
+- `dsatur.py` — greedy DSATUR
+- `pyscipopt.py` — mixed-integer programming with PySCIPOpt
+- `grasp.py` — GRASP metaheuristic
 
-* `dsatur.py` – Greedy-DSATUR  
-* `pyscipopt.py` – MIP über PySCIPOpt  
-* `grasp.py` – GRASP-Metaheuristik  
+Additional solvers can be added as modules in the package and used through the wrapper. The solvers are generic and can also color graphs that do not originate from GeoJSON data.
 
-Weitere Solver lassen sich durch zusätzliche Module im Package unkompliziert ergänzen und über den Wrapper nutzen.
-Die Löser sind generisch implemntiert und können mit Graphen genutzt werden die nicht ihren Ursprung in GeoJSONs haben.
+Example GeoJSON maps are available through `app.COUNTRY_GEOJSON`. You can add your own maps as GeoJSON files.
 
----
+## Demo
 
-Beispiel-GeoJSONs befinden sich in `app.COUNTRY_GEOJSON`; eigene Karten können einfach als neue GeoJSON-Dateien hinzugefügt werden.
+1. Install the dependencies:
 
-
-
-### Demo
-1. Abhängigkeiten mit uv installieren
    ```bash
    uv sync
    ```
-2. Streamlit-App starten:
+
+2. Start the Streamlit app:
+
    ```bash
    uv run streamlit run graph_coloring/app.py
    ```
-3. In Web App loslegen zu explorieren
-![Demo Screenshot](./misc/demo_example.png)
 
-![Streamlit App](./misc/streamlit_app.png)
+3. Open the local URL shown by Streamlit and explore the application.
 
+![Streamlit application](./misc/streamlit_app.png)
 
-   
-### Testing
-- Eyeball-Tests 
-- Unit-Tests der Kernfunktionalität within `projects/graph_coloring/test` :
-  - Geografischen Graphen (z. B. Bundesländer,Regionen)
-  - Speziellen Graphen (z. B. Sterngraph etc.)
+## Testing
+
+Run the test suite with:
+
+```bash
+uv run pytest
+```
+
+The tests cover the core functionality, including geographic graphs such as federal states or regions and special graphs such as star graphs.
