@@ -39,6 +39,8 @@ Beispiel-GeoJSONs befinden sich in `app.COUNTRY_GEOJSON`; eigene Karten können 
 3. In Web App loslegen zu explorieren
 ![Demo Screenshot](./misc/demo_example.png)
 
+![Streamlit App](./misc/streamlit_app.png)
+
 
    
 ### Testing
